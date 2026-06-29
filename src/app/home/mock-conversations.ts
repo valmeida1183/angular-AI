@@ -1,0 +1,106 @@
+import { Conversation } from '../model/conversation.model';
+
+// Mock data used to populate the UI while the backend is not wired up yet.
+export const MOCK_CONVERSATIONS: Conversation[] = [
+  {
+    id: 'conv-1',
+    title: 'How to create component in angular',
+    messages: [
+      {
+        id: 'm1',
+        role: 'user',
+        content: 'How do I create a new component in Angular?',
+      },
+      {
+        id: 'm2',
+        role: 'assistant',
+        content:
+          'You can create a component with the Angular CLI by running ' +
+          '`ng generate component my-feature` (or the shorthand `ng g c my-feature`). ' +
+          'This scaffolds a standalone component with its template, styles, and a spec file. ' +
+          'In modern Angular you no longer need NgModules: the component is standalone by default ' +
+          'and you simply add it to the `imports` array of whatever uses it.',
+      },
+      {
+        id: 'm3',
+        role: 'user',
+        content: 'Should I use an inline template or a separate file?',
+      },
+      {
+        id: 'm4',
+        role: 'assistant',
+        content:
+          'Prefer inline templates for small, focused components, and move to an external ' +
+          'template file once the markup grows. Either way, keep templates simple and push ' +
+          'complex logic into the component class or computed signals.',
+      },
+    ],
+  },
+  {
+    id: 'conv-2',
+    title: 'Angular routing how it works',
+    messages: [
+      {
+        id: 'm1',
+        role: 'user',
+        content: 'Can you explain how routing works in Angular?',
+      },
+      {
+        id: 'm2',
+        role: 'assistant',
+        content:
+          'Angular routing maps URL paths to components. You define an array of routes, each ' +
+          'mapping a `path` to a `component` (or a lazily-loaded route). You then provide the ' +
+          'router with `provideRouter(routes)` and render the matched component with ' +
+          '`<router-outlet />`. Use lazy loading for feature routes to keep the initial bundle small.',
+      },
+      {
+        id: 'm3',
+        role: 'user',
+        content: 'How do I redirect unknown URLs to a default page?',
+      },
+      {
+        id: 'm4',
+        role: 'assistant',
+        content:
+          'Add a wildcard route at the very end of your routes array: ' +
+          "`{ path: '**', redirectTo: 'home' }`. The wildcard matches anything that did not " +
+          'match an earlier route, so it must always be listed last.',
+      },
+    ],
+  },
+  {
+    id: 'conv-3',
+    title: 'What is service in angular',
+    messages: [
+      {
+        id: 'm1',
+        role: 'user',
+        content: 'What is a service in Angular and when should I use one?',
+      },
+      {
+        id: 'm2',
+        role: 'assistant',
+        content:
+          'A service is a class with a focused responsibility, typically shared state or ' +
+          'business logic that should live outside of components. Mark it with ' +
+          "`@Injectable({ providedIn: 'root' })` to make it a tree-shakable singleton, and " +
+          'inject it where needed with the `inject()` function. Good candidates are data ' +
+          'access, caching, and cross-component state.',
+      },
+      {
+        id: 'm3',
+        role: 'user',
+        content: 'How is that different from putting the logic in a component?',
+      },
+      {
+        id: 'm4',
+        role: 'assistant',
+        content:
+          'Components should stay small and focused on the view. Moving shared logic into a ' +
+          'service keeps components lean, makes the logic reusable across the app, and makes ' +
+          'it far easier to test in isolation.',
+      },
+    ],
+  },
+];

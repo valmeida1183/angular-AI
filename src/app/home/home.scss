@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.home {
+  position: relative;
+  display: flex;
+  height: 100%;
+}
+
+.sidebar {
+  flex-shrink: 0;
+  height: 100%;
+}
+
+// Hidden on desktop; becomes a dimming layer behind the mobile overlay panel.
+.backdrop {
+  display: none;
+  border: none;
+  padding: 0;
+}
+
+.chat-area {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+// On small screens the expanded panel overlays the chat instead of squeezing it.
+@media (max-width: 768px) {
+  .home.sidebar-open .sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 30;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .home.sidebar-open .backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.5);
+  }
+}

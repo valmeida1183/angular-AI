@@ -1,0 +1,15 @@
+<div class="initial-layout">
+  <div class="centered initial-stack">
+    <div class="initial-state">
+      <img
+        ngSrc="images/angular-ai-course-logo.png"
+        width="448"
+        height="181"
+        priority
+        alt="Angular AI In Depth" />
+      <p class="title">Angular AI In Depth</p>
+    </div>
+
+    <chat-input (send)="messageSent.emit($event)" />
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="home" [class.sidebar-open]="!sidebarCollapsed()">
+  @if (!sidebarCollapsed()) {
+    <button
+      type="button"
+      class="backdrop"
+      aria-label="Close navigation"
+      (click)="toggleSidebar()"></button>
+  }
+
+  <side-nav
+    class="sidebar"
+    [collapsed]="sidebarCollapsed()"
+    [conversations]="conversations()"
+    [activeConversationId]="activeConversationId()"
+    (toggleCollapsed)="toggleSidebar()"
+    (newChat)="startNewChat()"
+    (selectConversation)="selectConversation($event)"
+    (logout)="logout()" />
+
+  <main class="chat-area">
+    @if (activeConversation(); as conversation) {
+      <conversation-thread
+        [conversation]="conversation"
+        [loading]="loading()"
+        (messageSent)="sendMessage($event)" />
+    } @else {
+      <chat-initial-state (messageSent)="sendMessage($event)" />
+    }
+  </main>
+</div>

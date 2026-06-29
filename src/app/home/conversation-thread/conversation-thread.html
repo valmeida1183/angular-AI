@@ -1,0 +1,46 @@
+<div class="conversation-layout">
+  <div class="scroll-region">
+    <div class="centered">
+      <div class="thread" aria-live="polite">
+        @for (chatMessage of conversation().messages; track chatMessage.id) {
+          @if (chatMessage.role === 'user') {
+            <div class="message user">
+              <div class="bubble">{{ chatMessage.content }}</div>
+              <span class="avatar user-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="10" r="3" />
+                  <path d="M6.5 19a6 6 0 0 1 11 0" />
+                </svg>
+              </span>
+            </div>
+          } @else {
+            <div class="message assistant">
+              <span class="avatar bot-avatar" aria-hidden="true">
+                <img src="images/icon_angular.svg" alt="" />
+              </span>
+              <div class="bubble">{{ chatMessage.content }}</div>
+            </div>
+          }
+        }
+
+        @if (loading()) {
+          <div class="loading" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <p class="loading-text">
+              It can take up to 20 seconds to get a reply.<br />
+              <span class="seconds">awaiting reply ...</span>
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="input-dock">
+    <div class="centered">
+      <chat-input [showDisclaimer]="true" (send)="messageSent.emit($event)" />
+    </div>
+  </div>
+</div>

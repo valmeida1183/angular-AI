@@ -1,0 +1,42 @@
+// Global theme variables shared across components.
+// Reuse these CSS custom properties anywhere via var(--token-name).
+:root {
+  // Backgrounds
+  --color-bg-top: #1d1033;
+  --color-bg-bottom: #140a24;
+  --color-app-bg: linear-gradient(180deg, var(--color-bg-top) 0%, var(--color-bg-bottom) 100%);
+  --color-sidebar-bg: #170c2b;
+  --color-sidebar-border: rgba(255, 255, 255, 0.06);
+
+  // Surfaces (input boxes, bubbles)
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-surface-strong: rgba(255, 255, 255, 0.07);
+  --color-user-bubble: #4a3168;
+  --color-ai-bubble: rgba(255, 255, 255, 0.05);
+
+  // Accent (Angular pink / magenta)
+  --color-accent: #e91364;
+  --color-accent-strong: #ff2d78;
+  --color-accent-soft: rgba(233, 19, 100, 0.5);
+
+  // Text
+  --color-text: #ece8f5;
+  --color-text-muted: #9488ab;
+  --color-text-faint: #6f6488;
+
+  // Borders & misc
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-focus-ring: rgba(233, 19, 100, 0.45);
+
+  // Title gradient
+  --gradient-title: linear-gradient(90deg, #a98be0 0%, #d56fb6 100%);
+
+  // Sizing
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 60px;
+  --content-max-width: 760px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+}

@@ -1,4 +1,3 @@
-
 # Setting up the Angular MCP server
 
 Instead of relying on detailed context instructions via Claude.md or other files, there is a better way to guide an AI on how to write clean, modern Angular code.
@@ -25,7 +24,7 @@ so the agent writes more accurate, up-to-date Angular code.
 
 # Setting up the Angular MCP Server
 
-- Edit the file  $HOME/.claude.json, $HOME being the root folder for your user in your file system
+- Edit the file $HOME/.claude.json, $HOME being the root folder for your user in your file system
 
 - locate your project
 
@@ -59,4 +58,12 @@ so the agent writes more accurate, up-to-date Angular code.
     ]
     }
   }
+```
+
+# Setting up angular offical skills
+
+- simple run this command below:
+
+```bash
+npx skills add angular/skills
 ```
