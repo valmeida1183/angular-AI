@@ -1,22 +1,17 @@
+@use 'breakpoints' as breakpoints;
+@use 'layout' as layout;
+
 :host {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
+  @include layout.fill-column;
 }
 
 // Scrollable thread with a docked input at the bottom.
 .conversation-layout {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
+  @include layout.fill-column;
 }
 
 .scroll-region {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
+  @include layout.scroll-region;
   padding: 0 1.5rem;
 }
 
@@ -26,9 +21,7 @@
 
 // Centering wrapper to keep content in the middle of the screen.
 .centered {
-  width: 100%;
-  max-width: var(--content-max-width);
-  margin: 0 auto;
+  @include layout.centered-content;
 }
 
 .thread {
@@ -143,7 +136,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@include breakpoints.below('sm') {
   .scroll-region,
   .input-dock {
     padding-left: 1rem;

@@ -1,3 +1,6 @@
+@use 'breakpoints' as breakpoints;
+@use 'layout' as layout;
+
 :host {
   display: flex;
   flex-direction: column;
@@ -14,9 +17,7 @@
 }
 
 .centered {
-  width: 100%;
-  max-width: var(--content-max-width);
-  margin: 0 auto;
+  @include layout.centered-content;
 }
 
 .initial-stack {
@@ -24,6 +25,17 @@
   flex-direction: column;
   align-items: center;
   gap: 2.5rem;
+}
+
+// Tighten spacing and padding so the initial screen fits comfortably on phones.
+@include breakpoints.below('sm') {
+  .initial-layout {
+    padding: 1rem;
+  }
+
+  .initial-stack {
+    gap: 1.75rem;
+  }
 }
 
 .initial-state {

@@ -1,3 +1,6 @@
+@use 'breakpoints' as breakpoints;
+@use 'layout' as layout;
+
 :host {
   display: block;
   height: 100dvh;
@@ -5,9 +8,7 @@
 }
 
 .home {
-  position: relative;
-  display: flex;
-  height: 100%;
+  @include layout.app-shell;
 }
 
 .sidebar {
@@ -31,7 +32,7 @@
 }
 
 // On small screens the expanded panel overlays the chat instead of squeezing it.
-@media (max-width: 768px) {
+@include breakpoints.below('md') {
   .home.sidebar-open .sidebar {
     position: absolute;
     top: 0;

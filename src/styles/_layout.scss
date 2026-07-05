@@ -1,0 +1,40 @@
+// Reusable layout primitives for recreating the app's screen structure.
+//
+// These are the structural building blocks shared across screens. Pull them
+// into a component's styles to rebuild a similar layout:
+//
+//   @use 'layout' as layout;
+//
+//   .home { @include layout.app-shell; }
+//   .centered { @include layout.centered-content; }
+
+// Full-viewport shell: a sidebar + main content row that fills the height.
+// `position: relative` anchors overlay children (e.g. a mobile drawer).
+@mixin app-shell {
+  position: relative;
+  display: flex;
+  height: 100%;
+}
+
+// A vertical column that grows to fill its parent, safe to nest scroll
+// regions inside (min-height: 0 lets flex children actually shrink).
+@mixin fill-column {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+// Constrains content to a comfortable reading width and centers it.
+@mixin centered-content {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+// A region that grows to fill space and scrolls its own overflow.
+@mixin scroll-region {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}

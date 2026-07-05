@@ -77,7 +77,7 @@
   border: none;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--color-text-muted);
+  color: var(--color-accent);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -89,7 +89,6 @@
 
 .icon-button:hover {
   background: var(--color-surface-strong);
-  color: var(--color-text);
 }
 
 .action-row {
@@ -113,7 +112,7 @@
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  color: var(--color-text-muted);
+  color: var(--color-accent);
 }
 
 .action-row:hover {

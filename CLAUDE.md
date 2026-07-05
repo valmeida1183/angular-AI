@@ -12,7 +12,7 @@ the OpenAI API.
 
 ## Global coding rules 
 
-- always put model files in their own separate file.
+- always put model files in their own separate file. Define only one type per file.
 
 - don't use single letter variables names, like "f" for form
 

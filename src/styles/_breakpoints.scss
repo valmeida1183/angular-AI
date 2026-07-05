@@ -1,0 +1,41 @@
+@use 'sass:map';
+
+// Responsive theme: the single source of truth for the app's breakpoints.
+//
+// Media queries run at compile time, so these live as Sass values (not CSS
+// custom properties like the color theme). Reuse them in any component's
+// styles to make a new screen responsive:
+//
+//   @use 'breakpoints' as breakpoints;
+//
+//   @include breakpoints.below('md') {
+//     .sidebar { position: absolute; }
+//   }
+
+$breakpoints: (
+  'sm': 640px,   // phones
+  'md': 768px,   // small tablets / large phones
+  'lg': 1024px,  // tablets / small laptops
+  'xl': 1280px,  // desktops
+);
+
+@function value($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Expected one of: #{map.keys($breakpoints)}.";
+  }
+  @return map.get($breakpoints, $name);
+}
+
+// Applies at or below the named breakpoint (mobile-first shrink behavior).
+@mixin below($name) {
+  @media (max-width: value($name)) {
+    @content;
+  }
+}
+
+// Applies above the named breakpoint.
+@mixin above($name) {
+  @media (min-width: (value($name) + 0.02px)) {
+    @content;
+  }
+}
