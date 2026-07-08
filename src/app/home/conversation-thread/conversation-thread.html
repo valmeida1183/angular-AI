@@ -1,5 +1,5 @@
 <div class="conversation-layout">
-  <div class="scroll-region">
+  <div class="scroll-region" #scrollRegion>
     <div class="centered">
       <div class="thread" aria-live="polite">
         @for (chatMessage of conversation().messages; track chatMessage.id) {

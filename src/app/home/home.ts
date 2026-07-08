@@ -1,10 +1,11 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, resource, signal } from '@angular/core';
 import { SideNav } from './side-nav/side-nav';
 import { ChatInitialState } from './chat-initial-state/chat-initial-state';
 import { ConversationThread } from './conversation-thread/conversation-thread';
 import { Conversation } from '../model/conversation.model';
 import { ChatMessage } from '../model/chat-message.model';
-import { MOCK_CONVERSATIONS } from './mock-conversations';
+import { ChatHistoryService } from '../services/chat-history.service';
+import { ChatService } from '../services/chat.service';
 
 @Component({
   selector: 'home',
@@ -13,29 +14,56 @@ import { MOCK_CONVERSATIONS } from './mock-conversations';
   styleUrl: './home.scss',
 })
 export class Home {
-  protected readonly conversations = signal<Conversation[]>(MOCK_CONVERSATIONS);
-  protected readonly activeConversationId = signal<string | null>(null);
+  private readonly chatHistoryService = inject(ChatHistoryService);
+  private readonly chatService = inject(ChatService);
+
+  // Identifies the server-side system prompt used to start new conversations.
+  private readonly promptId = 'angular-expert';
+
+  // Loads the chat history list for the side menu.
+  private readonly conversationsResource = resource({
+    loader: () => this.chatHistoryService.getAllConversations(),
+  });
+
+  // Loads the full thread of the selected conversation. A null id leaves the
+  // loader idle (no request), which is the "no conversation open" state.
+  protected readonly selectedConversationId = signal<string | null>(null);
+  private readonly conversationResource = resource({
+    params: () => this.selectedConversationId() ?? undefined,
+    loader: ({ params }) => this.chatHistoryService.getConversationById(params),
+  });
+
+  protected readonly conversations = computed(
+    () => this.conversationsResource.value() ?? [],
+  );
+
+  // Follows the loaded conversation, but stays writable so sendMessage() can
+  // optimistically append messages before the backend is wired up.
+  protected readonly activeConversation = linkedSignal(
+    () => this.conversationResource.value() ?? null,
+  );
+
+  protected readonly activeConversationId = computed(
+    () => this.activeConversation()?.id ?? null,
+  );
+
   // Start collapsed on small screens so the chat is not squeezed by the panel.
   protected readonly sidebarCollapsed = signal(this.isSmallScreen());
   protected readonly loading = signal(false);
-
-  protected readonly activeConversation = computed(() => {
-    const id = this.activeConversationId();
-    return this.conversations().find((conversation) => conversation.id === id) ?? null;
-  });
 
   toggleSidebar() {
     this.sidebarCollapsed.update((collapsed) => !collapsed);
   }
 
   startNewChat() {
-    this.activeConversationId.set(null);
+    this.selectedConversationId.set(null);
+    this.activeConversation.set(null);
     this.loading.set(false);
   }
 
   selectConversation(conversationId: string) {
-    this.activeConversationId.set(conversationId);
     this.loading.set(false);
+    this.selectedConversationId.set(conversationId);
   }
 
   logout() {
@@ -46,34 +74,58 @@ export class Home {
     return typeof window !== 'undefined' && window.innerWidth < 768;
   }
 
-  sendMessage(text: string) {
+  async sendMessage(text: string) {
+    const current = this.activeConversation();
     const userMessage: ChatMessage = {
       id: crypto.randomUUID(),
       role: 'user',
       content: text,
     };
 
-    const currentId = this.activeConversationId();
-
-    if (currentId) {
-      this.conversations.update((conversations) =>
-        conversations.map((conversation) =>
-          conversation.id === currentId
-            ? { ...conversation, messages: [...conversation.messages, userMessage] }
-            : conversation,
-        ),
-      );
-    } else {
-      const newConversation: Conversation = {
-        id: crypto.randomUUID(),
-        title: text,
-        messages: [userMessage],
-      };
-      this.conversations.update((conversations) => [newConversation, ...conversations]);
-      this.activeConversationId.set(newConversation.id);
-    }
-
-    // No backend yet: just show the "waiting for reply" indicator.
+    // Show the user's message and the loading indicator right away. For a brand
+    // new conversation this also flips the view from the empty state to the
+    // thread, which is where the spinner lives.
+    this.activeConversation.set(
+      current
+        ? { ...current, messages: [...current.messages, userMessage] }
+        : { id: crypto.randomUUID(), title: text, messages: [userMessage] },
+    );
     this.loading.set(true);
+
+    try {
+      const chatReply = current
+        ? await this.chatService.continueConversation(current.id, text)
+        : await this.chatService.startConversation(this.promptId, text);
+
+      const assistantMessage: ChatMessage = {
+        id: crypto.randomUUID(),
+        role: 'assistant',
+        content: chatReply.reply,
+      };
+
+      if (current) {
+        this.activeConversation.set({
+          ...current,
+          messages: [...current.messages, userMessage, assistantMessage],
+        });
+      } else {
+        const conversation: Conversation = {
+          id: chatReply.conversationId,
+          title: text,
+          messages: [userMessage, assistantMessage],
+        };
+        this.activeConversation.set(conversation);
+        this.conversationsResource.value.update((conversations) => [
+          { id: conversation.id, title: conversation.title },
+          ...(conversations ?? []),
+        ]);
+      }
+    } catch (error) {
+      console.error('Failed to get a reply from the assistant', error);
+      // Roll back the optimistic message so the user can retry from a clean state.
+      this.activeConversation.set(current);
+    } finally {
+      this.loading.set(false);
+    }
   }
 }

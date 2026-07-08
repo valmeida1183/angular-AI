@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { Conversation } from '../../model/conversation.model';
+import { ConversationSummary } from '../../model/conversation-summary.model';
 
 @Component({
   selector: 'chat-history',
@@ -25,7 +25,7 @@ import { Conversation } from '../../model/conversation.model';
   styleUrl: './chat-history.scss',
 })
 export class ChatHistory {
-  readonly conversations = input.required<Conversation[]>();
+  readonly conversations = input.required<ConversationSummary[]>();
   readonly activeConversationId = input<string | null>(null);
 
   readonly selectConversation = output<string>();

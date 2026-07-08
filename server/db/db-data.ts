@@ -1,8 +1,14 @@
 import { Conversation } from '../model/conversation.model';
 
-// In-memory, modifiable mock data. There is no persistent database: this array
-// is the single source of truth for chat history and can be mutated at runtime.
-export const conversations: Conversation[] = [
+// In-memory, modifiable store for chat history. There is no persistent database:
+// this array is the single source of truth and is mutated at runtime as
+// conversations are started and continued. It intentionally starts empty so the
+// history reflects only real conversations created by the user.
+export const conversations: Conversation[] = [];
+
+// Sample conversations kept for reference and potential re-seeding. Intentionally
+// NOT wired into `conversations` above, so it is never returned by the API.
+export const MOCK_CONVERSATIONS: Conversation[] = [
   {
     id: 'conv-1',
     promptId: 'angular-expert',
