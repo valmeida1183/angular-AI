@@ -1,10 +1,31 @@
 import { Conversation } from '../model/conversation.model';
+import { User } from '../model/user.model';
 
 // In-memory, modifiable store for chat history. There is no persistent database:
 // this array is the single source of truth and is mutated at runtime as
 // conversations are started and continued. It intentionally starts empty so the
 // history reflects only real conversations created by the user.
 export const conversations: Conversation[] = [];
+
+// In-memory, modifiable user store. There is no persistent database: this array
+// is the single source of truth for authentication. As in a real database, only
+// the Argon2id password hash is stored here, never the plaintext password.
+//
+// The seed user below can be used to sign in:
+//   email:    test@angular-university.io
+//   password: angular
+//
+// The `passwordHash` is a pre-computed Argon2id hash of that password, produced
+// with the OWASP-recommended parameters (see server/auth/password.ts).
+export const users: User[] = [
+  {
+    id: 'usr-1',
+    email: 'test@angular-university.io',
+    fullName: 'Angular University Test User',
+    passwordHash:
+      '$argon2id$v=19$m=19456,t=2,p=1$wSjV95bQW004xICnuV3P+w$JKy0+10uq2EqgwYRyiCEO3hNbigoCCySbMo6IBrTnGk',
+  },
+];
 
 // Sample conversations kept for reference and potential re-seeding. Intentionally
 // NOT wired into `conversations` above, so it is never returned by the API.

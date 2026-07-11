@@ -1,0 +1,134 @@
+<div class="auth-page">
+  <section class="brand">
+    <img
+      ngSrc="images/angular-ai-course-logo.png"
+      width="448"
+      height="181"
+      priority
+      class="brand-logo"
+      alt="Angular AI In Depth" />
+    <p class="brand-title">Angular AI In Depth</p>
+  </section>
+
+  <div class="auth-card">
+    <div class="card-body">
+      <img
+        ngSrc="images/angular-university-logo.svg"
+        width="136"
+        height="135"
+        class="card-logo"
+        alt="Angular University" />
+
+      <h1 class="card-title">Sign Up</h1>
+
+      <form class="auth-form" novalidate (submit)="onSubmit($event)">
+        <div class="field">
+          <input
+            type="email"
+            class="field-input"
+            [formField]="signUpForm.email"
+            placeholder="Email"
+            autocomplete="email"
+            aria-label="Email"
+            [attr.aria-invalid]="signUpForm.email().touched() && signUpForm.email().invalid()"
+            [attr.aria-describedby]="signUpForm.email().touched() && signUpForm.email().invalid() ? 'sign-up-email-errors' : null" />
+        </div>
+        @if (signUpForm.email().touched() && signUpForm.email().invalid()) {
+          <ul class="field-errors" id="sign-up-email-errors">
+            @for (error of signUpForm.email().errors(); track error.kind) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+
+        <div class="field has-toggle">
+          <input
+            [type]="passwordVisible() ? 'text' : 'password'"
+            class="field-input"
+            [formField]="signUpForm.password"
+            placeholder="Password"
+            autocomplete="new-password"
+            aria-label="Password"
+            [attr.aria-invalid]="signUpForm.password().touched() && signUpForm.password().invalid()"
+            [attr.aria-describedby]="signUpForm.password().touched() && signUpForm.password().invalid() ? 'sign-up-password-errors' : null" />
+          <button
+            type="button"
+            class="toggle-visibility"
+            [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="passwordVisible()"
+            (click)="togglePasswordVisibility()">
+            @if (passwordVisible()) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            }
+          </button>
+        </div>
+
+        @if (signUpForm.password().touched() && signUpForm.password().invalid()) {
+          <ul class="field-errors" id="sign-up-password-errors">
+            @for (error of signUpForm.password().errors(); track error.kind) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+
+        <div class="field has-toggle">
+          <input
+            [type]="confirmPasswordVisible() ? 'text' : 'password'"
+            class="field-input"
+            [formField]="signUpForm.confirmPassword"
+            placeholder="Confirm Password"
+            autocomplete="new-password"
+            aria-label="Confirm Password"
+            [attr.aria-invalid]="signUpForm.confirmPassword().touched() && signUpForm.confirmPassword().invalid()"
+            [attr.aria-describedby]="signUpForm.confirmPassword().touched() && signUpForm.confirmPassword().invalid() ? 'sign-up-confirm-password-errors' : null" />
+          <button
+            type="button"
+            class="toggle-visibility"
+            [attr.aria-label]="confirmPasswordVisible() ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="confirmPasswordVisible()"
+            (click)="toggleConfirmPasswordVisibility()">
+            @if (confirmPasswordVisible()) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            }
+          </button>
+        </div>
+
+        @if (signUpForm.confirmPassword().touched() && signUpForm.confirmPassword().invalid()) {
+          <ul class="field-errors" id="sign-up-confirm-password-errors">
+            @for (error of signUpForm.confirmPassword().errors(); track error.kind) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+
+        <button type="submit" class="submit-button" [disabled]="signUpForm().invalid()">
+          Create Account
+        </button>
+      </form>
+    </div>
+
+    <p class="card-footer">
+      Already have an account? <a routerLink="/sign-in">Sign in</a> here
+    </p>
+  </div>
+</div>
