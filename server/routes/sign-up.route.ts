@@ -5,10 +5,15 @@ import { hashPassword } from '../auth/password';
 import { signAuthToken } from '../auth/jwt';
 import { User } from '../model/user.model';
 import { UserProfile } from '../model/user-profile.model';
+import { delay } from '../util/delay';
 
 const MAX_EMAIL_LENGTH = 320;
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 256;
+
+// Small artificial delay so the frontend loading indicator is visible during
+// development. Account creation is fast against the in-memory store otherwise.
+const AUTH_DELAY_MS = 1000;
 
 // Pragmatic email shape check. Full RFC 5322 validation is intentionally avoided;
 // this only rejects obviously malformed input (missing local part, "@", or domain).
@@ -21,6 +26,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // authenticated. The password is stored only as an Argon2id hash, never in plain
 // text, and the hash is never returned to the client.
 export async function signUp(request: Request, response: Response) {
+  await delay(AUTH_DELAY_MS);
+
   const { email, password } = request.body ?? {};
 
   if (typeof email !== 'string' || typeof password !== 'string') {

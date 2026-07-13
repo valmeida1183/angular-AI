@@ -3,9 +3,14 @@ import { users } from '../db/db-data';
 import { verifyPassword, verifyAgainstDummyHash } from '../auth/password';
 import { signAuthToken } from '../auth/jwt';
 import { UserProfile } from '../model/user-profile.model';
+import { delay } from '../util/delay';
 
 const MAX_EMAIL_LENGTH = 320;
 const MAX_PASSWORD_LENGTH = 256;
+
+// Small artificial delay so the frontend loading indicator is visible during
+// development. Authentication is fast against the in-memory store otherwise.
+const AUTH_DELAY_MS = 1000;
 
 // A single, generic message returned for every authentication failure. Using the
 // same message (and status) for "unknown email" and "wrong password" avoids
@@ -18,6 +23,8 @@ const INVALID_CREDENTIALS_MESSAGE = 'Invalid email or password';
 // credentials, never password strength: strength rules belong to sign-up, and
 // enforcing them here would wrongly reject otherwise valid stored credentials.
 export async function signIn(request: Request, response: Response) {
+  await delay(AUTH_DELAY_MS);
+
   const { email, password } = request.body ?? {};
 
   if (typeof email !== 'string' || typeof password !== 'string') {

@@ -1,11 +1,15 @@
-import { Component, inject } from '@angular/core';
-import {RouterOutlet} from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { UserMessages } from './shared/user-messages/user-messages';
+import { GlobalLoadingIndicator } from './shared/global-loading-indicator/global-loading-indicator';
 
 
 @Component({
   selector: 'root',
   imports: [
-    RouterOutlet
+    RouterOutlet,
+    UserMessages,
+    GlobalLoadingIndicator,
   ],
   templateUrl: './app.html'
 })

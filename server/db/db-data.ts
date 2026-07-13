@@ -13,7 +13,7 @@ export const conversations: Conversation[] = [];
 //
 // The seed user below can be used to sign in:
 //   email:    test@angular-university.io
-//   password: angular
+//   password: angular1
 //
 // The `passwordHash` is a pre-computed Argon2id hash of that password, produced
 // with the OWASP-recommended parameters (see server/auth/password.ts).
@@ -23,7 +23,7 @@ export const users: User[] = [
     email: 'test@angular-university.io',
     fullName: 'Angular University Test User',
     passwordHash:
-      '$argon2id$v=19$m=19456,t=2,p=1$wSjV95bQW004xICnuV3P+w$JKy0+10uq2EqgwYRyiCEO3hNbigoCCySbMo6IBrTnGk',
+      '$argon2id$v=19$m=19456,t=2,p=1$Ob+Vcvm30V/qaQSF0jFYsA$e1zP4x6+P0LP+mS3TXzA9n8gurobC0C7zqYPNFEaVn4',
   },
 ];
 

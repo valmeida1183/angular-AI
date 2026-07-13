@@ -1,0 +1,12 @@
+// Full-screen overlay that sits above every other layer, including the
+// user-messages bar (z-index 1000), while a load is in progress.
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 10, 36, 0.6);
+  backdrop-filter: blur(2px);
+}

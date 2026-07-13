@@ -23,7 +23,7 @@
 
       <h1 class="card-title">Welcome back,</h1>
 
-      <form class="auth-form" novalidate (submit)="onSubmit($event)">
+      <form class="auth-form" [formRoot]="signInForm">
         <div class="field">
           <input
             type="email"
@@ -110,8 +110,12 @@
           </ul>
         }
 
-        <button type="submit" class="submit-button" [disabled]="signInForm().invalid()">
-          Login
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="signInForm().invalid() || signInForm().submitting()"
+        >
+          {{ signInForm().submitting() ? 'Signing in…' : 'Login' }}
         </button>
       </form>
     </div>

@@ -28,6 +28,16 @@
   --color-border: rgba(255, 255, 255, 0.08);
   --color-focus-ring: rgba(233, 19, 100, 0.45);
 
+  // Semantic message colors (accents meet WCAG AA on the dark backgrounds)
+  --color-error: #ff6b81;
+  --color-warning: #f5b83d;
+  --color-success: #4ade80;
+  --color-info: #5aa9ff;
+  --color-error-surface: rgba(255, 107, 129, 0.12);
+  --color-warning-surface: rgba(245, 184, 61, 0.12);
+  --color-success-surface: rgba(74, 222, 128, 0.12);
+  --color-info-surface: rgba(90, 169, 255, 0.12);
+
   // Title gradient
   --gradient-title: linear-gradient(90deg, #a98be0 0%, #d56fb6 100%);
 

@@ -131,6 +131,25 @@ $color-error: #ff9d9d;
     padding-right: 3rem;
   }
 
+  // When the browser autofills saved credentials (sign in), WebKit paints its
+  // own opaque white background and dark text over the field. Suppress that so
+  // autofilled inputs keep the dark card styling, matching an untouched field.
+  .field-input:-webkit-autofill,
+  .field-input:-webkit-autofill:hover,
+  .field-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-text);
+    caret-color: var(--color-text);
+    // Inset shadow of the input's own colour hides the yellow/white autofill fill.
+    box-shadow: 0 0 0 1000px $color-card-bg inset;
+    // WebKit ignores background overrides on autofill; delay the swap-back instead.
+    transition: background-color 6000000s ease-in-out 0s;
+  }
+
+  // Keep the focus ring visible on top of the autofill-hiding inset shadow.
+  .field-input:-webkit-autofill:focus {
+    box-shadow: 0 0 0 1000px $color-card-bg inset, 0 0 0 3px var(--color-focus-ring);
+  }
+
   // Validation messages sit directly under their field. The negative top
   // margin pulls them up against the field, out of the form's 1rem row gap.
   .field-errors {

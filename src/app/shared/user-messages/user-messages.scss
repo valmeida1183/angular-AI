@@ -1,0 +1,115 @@
+// Fixed horizontal bar pinned to the top of the screen, above all content.
+// The host itself is click-through so empty regions never block the UI;
+// individual messages re-enable pointer events.
+:host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.messages-region {
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  color: var(--color-text);
+  background: var(--color-surface-strong);
+  border-bottom: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-border);
+}
+
+.message-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.message-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.message-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.message-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.message-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.message-close:hover {
+  background: var(--color-surface-strong);
+  color: var(--color-text);
+}
+
+.message-close:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+// Severity accents
+.message--error {
+  background: var(--color-error-surface);
+  border-left-color: var(--color-error);
+}
+
+.message--error .message-icon {
+  color: var(--color-error);
+}
+
+.message--warning {
+  background: var(--color-warning-surface);
+  border-left-color: var(--color-warning);
+}
+
+.message--warning .message-icon {
+  color: var(--color-warning);
+}
+
+.message--success {
+  background: var(--color-success-surface);
+  border-left-color: var(--color-success);
+}
+
+.message--success .message-icon {
+  color: var(--color-success);
+}
+
+.message--info {
+  background: var(--color-info-surface);
+  border-left-color: var(--color-info);
+}
+
+.message--info .message-icon {
+  color: var(--color-info);
+}
