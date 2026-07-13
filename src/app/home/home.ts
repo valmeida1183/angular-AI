@@ -1,4 +1,5 @@
 import { Component, computed, inject, linkedSignal, resource, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { SideNav } from './side-nav/side-nav';
 import { ChatInitialState } from './chat-initial-state/chat-initial-state';
 import { ConversationThread } from './conversation-thread/conversation-thread';
@@ -6,6 +7,8 @@ import { Conversation } from '../model/conversation.model';
 import { ChatMessage } from '../model/chat-message.model';
 import { ChatHistoryService } from '../services/chat-history.service';
 import { ChatService } from '../services/chat.service';
+import { AuthService } from '../services/auth.service';
+import { UserProfileService } from '../services/user-profile.service';
 
 @Component({
   selector: 'home',
@@ -16,6 +19,9 @@ import { ChatService } from '../services/chat.service';
 export class Home {
   private readonly chatHistoryService = inject(ChatHistoryService);
   private readonly chatService = inject(ChatService);
+  private readonly authService = inject(AuthService);
+  private readonly userProfileService = inject(UserProfileService);
+  private readonly router = inject(Router);
 
   // Identifies the server-side system prompt used to start new conversations.
   private readonly promptId = 'angular-expert';
@@ -67,7 +73,11 @@ export class Home {
   }
 
   logout() {
-    // Visual-only: backend wiring is handled in a later lesson.
+    // Clear the persisted session (token + profile) and the in-memory profile,
+    // then send the user back to the login page.
+    this.authService.logout();
+    this.userProfileService.clear();
+    this.router.navigate(['/sign-in']);
   }
 
   private isSmallScreen() {

@@ -21,7 +21,7 @@
 
       <h1 class="card-title">Sign Up</h1>
 
-      <form class="auth-form" novalidate (submit)="onSubmit($event)">
+      <form class="auth-form" [formRoot]="signUpForm">
         <div class="field">
           <input
             type="email"
@@ -121,8 +121,11 @@
           </ul>
         }
 
-        <button type="submit" class="submit-button" [disabled]="signUpForm().invalid()">
-          Create Account
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="signUpForm().invalid() || signUpForm().submitting()">
+          {{ signUpForm().submitting() ? 'Creating account…' : 'Create Account' }}
         </button>
       </form>
     </div>
