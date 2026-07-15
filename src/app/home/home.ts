@@ -39,14 +39,18 @@ export class Home {
     loader: ({ params }) => this.chatHistoryService.getConversationById(params),
   });
 
-  protected readonly conversations = computed(
-    () => this.conversationsResource.value() ?? [],
+  // Guard every read with hasValue(): a resource's value() throws while it is in
+  // an error state (e.g. a 401 from the backend). Reading it unguarded would throw
+  // during change detection and leave the UI — including the global loading
+  // overlay — frozen. hasValue() lets a failed load fall back cleanly to empty.
+  protected readonly conversations = computed(() =>
+    this.conversationsResource.hasValue() ? this.conversationsResource.value() : [],
   );
 
   // Follows the loaded conversation, but stays writable so sendMessage() can
   // optimistically append messages before the backend is wired up.
-  protected readonly activeConversation = linkedSignal(
-    () => this.conversationResource.value() ?? null,
+  protected readonly activeConversation = linkedSignal(() =>
+    this.conversationResource.hasValue() ? this.conversationResource.value() : null,
   );
 
   protected readonly activeConversationId = computed(

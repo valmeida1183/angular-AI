@@ -32,6 +32,7 @@ export const users: User[] = [
 export const MOCK_CONVERSATIONS: Conversation[] = [
   {
     id: 'conv-1',
+    userId: 'usr-1',
     promptId: 'angular-expert',
     title: 'How to create component in angular',
     messages: [
@@ -67,6 +68,7 @@ export const MOCK_CONVERSATIONS: Conversation[] = [
   },
   {
     id: 'conv-2',
+    userId: 'usr-1',
     promptId: 'angular-expert',
     title: 'Angular routing how it works',
     messages: [
@@ -101,6 +103,7 @@ export const MOCK_CONVERSATIONS: Conversation[] = [
   },
   {
     id: 'conv-3',
+    userId: 'usr-1',
     promptId: 'angular-expert',
     title: 'What is service in angular',
     messages: [

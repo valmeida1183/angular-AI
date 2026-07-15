@@ -57,6 +57,7 @@ export async function startConversation(request: Request, response: Response) {
 
   const conversation: Conversation = {
     id: randomUUID(),
+    userId: request.userId!,
     promptId,
     title: userMessage.slice(0, MAX_TITLE_LENGTH),
     messages: [

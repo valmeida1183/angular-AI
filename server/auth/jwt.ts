@@ -27,3 +27,19 @@ export function signAuthToken(user: User) {
     expiresIn: TOKEN_EXPIRATION,
   });
 }
+
+// Verifies a token's signature and expiry and returns the user id carried in the
+// `sub` claim. The allowed algorithm is pinned to HS256 so an attacker cannot
+// downgrade the token (e.g. to `none`). Throws if the token is missing, invalid,
+// expired, or does not carry a string subject.
+export function verifyAuthToken(token: string) {
+  const payload = jwt.verify(token, getJwtSecret(), {
+    algorithms: [JWT_ALGORITHM],
+  });
+
+  if (typeof payload === 'string' || typeof payload.sub !== 'string') {
+    throw new Error('Token is missing a valid subject claim');
+  }
+
+  return payload.sub;
+}

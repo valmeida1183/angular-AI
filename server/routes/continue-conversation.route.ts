@@ -31,8 +31,11 @@ export async function continueConversation(request: Request, response: Response)
     return;
   }
 
+  // Scope the lookup to the authenticated user: a conversation owned by someone
+  // else is treated as not found, so the endpoint never confirms the existence of
+  // another user's conversation (OWASP object-level authorization).
   const conversation = conversations.find(
-    (candidate) => candidate.id === conversationId,
+    (candidate) => candidate.id === conversationId && candidate.userId === request.userId,
   );
 
   if (!conversation) {
